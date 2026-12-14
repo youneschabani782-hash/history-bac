@@ -144,10 +144,17 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 #train-result h3 { margin: 8px 0 0; font: 700 1.25rem var(--display); }
 .mistake { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
 .mistake strong { font-size: 1.08rem; }
+
+/* رابط الصفحة الرئيسية */
+.site-nav { display: flex; margin-bottom: 16px; }
 </style>
 </head>
 <body>
 <main class="app" dir="rtl" lang="ar">
+
+  <nav class="site-nav" aria-label="أقسام المراجعة">
+    <a class="back" href="index.html">الصفحة الرئيسية</a>
+  </nav>
 
   <section id="view-home" class="view">
     <header class="hero">
@@ -174,7 +181,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   <section id="view-cards" class="view" hidden>
     <header class="bar">
-      <a class="back" href="#home">→ الرئيسية</a>
+      <a class="back" href="#home">→ الأنماط</a>
       <h2>البطاقات التفاعلية</h2>
     </header>
 
@@ -213,7 +220,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   <section id="view-list" class="view" hidden>
     <header class="bar">
-      <a class="back" href="#home">→ الرئيسية</a>
+      <a class="back" href="#home">→ الأنماط</a>
       <h2>القائمة الزمنية</h2>
     </header>
     <nav class="years" id="years" aria-label="الانتقال إلى سنة"></nav>
@@ -223,7 +230,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
   <section id="view-train" class="view" hidden>
     <header class="bar">
-      <a class="back" href="#home">→ الرئيسية</a>
+      <a class="back" href="#home">→ الأنماط</a>
       <h2>التدريب التفاعلي</h2>
     </header>
 
