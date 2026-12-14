@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شخصيات الوحدة الأولى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* نفس هوية صفحة التواريخ. التخطيط: عمود واحد ضيق مناسب للهاتف. اللونان الأزرق والقرميدي إشارة إلى القطبين. */
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --ink: #1b2838; --muted: #56657a; --line: #d5dce5;
+  --blue: #27577f; --on-blue: #ffffff; --red: #9c4a3c; --answer: #f7eeec;
+  --d1940: #27577f; --d1950: #2f6f68; --d1960: #78612a; --d1970: #9c4a3c; --d1980: #6d4f82; --d1990: #4a6238;
+  --display: "Reem Kufi", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --body: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111821; --surface: #1a2430; --ink: #e6ecf3; --muted: #9dadc0; --line: #2d3a4a;
+    --blue: #8cbbe0; --on-blue: #0f1a25; --red: #dd9a8c; --answer: #2a2226;
+    --d1940: #8cbbe0; --d1950: #82c2b8; --d1960: #d2b976; --d1970: #dd9a8c; --d1980: #bea0d4; --d1990: #a7c590;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111821; --surface: #1a2430; --ink: #e6ecf3; --muted: #9dadc0; --line: #2d3a4a;
+  --blue: #8cbbe0; --on-blue: #0f1a25; --red: #dd9a8c; --answer: #2a2226;
+  --d1940: #8cbbe0; --d1950: #82c2b8; --d1960: #d2b976; --d1970: #dd9a8c; --d1980: #bea0d4; --d1990: #a7c590;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.7 var(--body); }
+.app {
+  max-width: 34rem; margin-inline: auto; padding-block: 16px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.view { display: flex; flex-direction: column; gap: 16px; }
+h1, h2 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-size: 2.2rem; line-height: 1.35; }
+h2 { font-size: 1.35rem; }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* البداية */
+.hero { display: flex; flex-direction: column; gap: 8px; padding-block: 32px 8px; }
+.poles { display: flex; gap: 4px; }
+.poles i { height: 8px; width: 48px; background: var(--blue); border-radius: 2px; }
+.poles i + i { background: var(--red); }
+.lead { font-size: 1.15rem; }
+.meta { color: var(--muted); font-size: .92rem; }
+.choices { display: flex; flex-direction: column; gap: 12px; }
+.choice {
+  display: flex; flex-direction: column; gap: 4px; padding: 22px 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+.choice strong { font: 700 1.3rem/1.6 var(--display); color: var(--blue); }
+.choice:nth-child(2) strong { color: var(--red); }
+.choice span { color: var(--muted); }
+
+/* رأس الأقسام */
+.bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.back {
+  display: inline-flex; align-items: center; min-height: 44px; padding-inline: 14px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 500;
+}
+
+/* البطاقات */
+.segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.segmented button { min-height: 46px; border: 0; border-radius: 9px; background: transparent; font-weight: 600; color: var(--muted); }
+.segmented button[aria-pressed="true"] { background: var(--blue); color: var(--on-blue); }
+.counter { text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+.progress { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: -8px; }
+.progress i { display: block; height: 100%; background: var(--blue); transition: width .25s; }
+
+.card { display: block; width: 100%; padding: 0; border: 0; background: none; perspective: 1200px; -webkit-tap-highlight-color: transparent; }
+.card-inner { display: grid; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3,.7,.3,1); }
+.card.flipped .card-inner { transform: rotateY(180deg); }
+.card.instant .card-inner { transition: none; }
+.face {
+  grid-area: 1 / 1; min-height: 18rem; display: grid; grid-template-rows: auto 1fr auto; gap: 12px;
+  padding: 20px; text-align: center; background: var(--surface); border: 1px solid var(--line);
+  border-top: 6px solid var(--blue); border-radius: 16px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.back-face { transform: rotateY(180deg); background: var(--answer); border-top-color: var(--red); }
+.face-label { color: var(--muted); font-size: .9rem; font-weight: 600; }
+.face-text { align-self: center; font: 700 clamp(1.4rem, 6.4vw, 1.85rem)/1.7 var(--display); overflow-wrap: anywhere; }
+.face-hint { color: var(--muted); font-size: .85rem; }
+
+.nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn { min-height: 52px; padding-inline: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 600; }
+.btn.primary { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+.btn.quiet { background: transparent; font-weight: 500; }
+.btn:disabled { opacity: .4; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card-inner, .progress i { transition: none; }
+}
+
+/* التدريب التفاعلي */
+.choice-train strong { color: var(--d1950); }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.panel { display: flex; flex-direction: column; gap: 12px; padding: 22px 18px; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.question { font: 700 clamp(1.25rem, 5.6vw, 1.6rem)/1.7 var(--display); overflow-wrap: anywhere; }
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 54px; padding: 10px 16px; text-align: start; background: var(--surface); border: 2px solid var(--line); border-radius: 12px; font-weight: 500; }
+.option:disabled { cursor: default; color: var(--ink); }
+.option.correct { border-color: var(--d1990); box-shadow: inset 0 0 0 1px var(--d1990); }
+.option.wrong { border-color: var(--red); background: var(--answer); }
+.mark { flex: none; font-weight: 700; }
+.correct .mark, .good { color: var(--d1990); }
+.wrong .mark, .bad { color: var(--red); }
+.feedback { min-height: 1.7em; text-align: center; font-weight: 700; }
+.score { font: 700 2.6rem/1.4 var(--display); color: var(--blue); }
+#train-result h3 { margin: 8px 0 0; font: 700 1.25rem var(--display); }
+.mistake { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.mistake strong { font-size: 1.08rem; }
+
+/* خاص بصفحة الشخصيات */
+.site-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.face-text.long { font: 500 clamp(1.05rem, 4.6vw, 1.2rem)/1.9 var(--body); }
+.option > span:first-child { min-width: 0; line-height: 1.8; }
+.people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.people li { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-inline-start: 4px solid var(--blue); border-radius: 12px; }
+.people h3 { margin: 0 0 4px; font: 700 1.25rem/1.6 var(--display); color: var(--blue); }
+.people p { line-height: 1.95; }
+</style>
+</head>
+<body>
+<main class="app">
+
+  <nav class="site-nav" aria-label="أقسام المراجعة">
+    <a class="back" href="index.html">الصفحة الرئيسية</a>
+    <a class="back" href="dates.html">صفحة التواريخ</a>
+  </nav>
+
+  <section id="view-home" class="view">
+    <header class="hero">
+      <div class="poles" aria-hidden="true"><i></i><i></i></div>
+      <h1>الشخصيات التاريخية</h1>
+      <p class="lead">اختر طريقة المذاكرة المناسبة لك.</p>
+      <p class="meta" id="meta"></p>
+    </header>
+    <nav class="choices" aria-label="طريقة المذاكرة">
+      <a class="choice" href="#cards"><strong>البطاقات التفاعلية</strong><span>اقلب البطاقة لترى التعريف أو الاسم</span></a>
+      <a class="choice" href="#list"><strong>العرض المباشر</strong><span>كل الشخصيات وتعريفاتها كاملة</span></a>
+      <a class="choice choice-train" href="#train"><strong>التدريب التفاعلي</strong><span>10 أسئلة عشوائية مع مراجعة أخطائك</span></a>
+    </nav>
+  </section>
+
+  <section id="view-cards" class="view" hidden>
+    <header class="bar"><a class="back" href="#home">→ الأنماط</a><h2>البطاقات التفاعلية</h2></header>
+    <div class="segmented" role="group" aria-label="اتجاه البطاقة">
+      <button type="button" id="dir-name" aria-pressed="true">الاسم ← التعريف</button>
+      <button type="button" id="dir-def" aria-pressed="false">التعريف ← الاسم</button>
+    </div>
+    <p class="counter" id="counter" aria-live="polite"></p>
+    <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+    <button type="button" class="card" id="card">
+      <span class="card-inner">
+        <span class="face front" id="front"><span class="face-label"></span><span class="face-text"></span><span class="face-hint">اضغط لقلب البطاقة</span></span>
+        <span class="face back-face" id="back" aria-hidden="true"><span class="face-label"></span><span class="face-text"></span><span class="face-hint">اضغط للرجوع</span></span>
+      </span>
+    </button>
+    <div class="nav-row">
+      <button type="button" class="btn" id="prev">السابقة</button>
+      <button type="button" class="btn primary" id="next">التالية</button>
+    </div>
+    <div class="nav-row">
+      <button type="button" class="btn quiet" id="shuffle">خلط البطاقات</button>
+      <button type="button" class="btn quiet" id="restore">الترتيب الأصلي</button>
+    </div>
+  </section>
+
+  <section id="view-list" class="view" hidden>
+    <header class="bar"><a class="back" href="#home">→ الأنماط</a><h2>العرض المباشر</h2></header>
+    <ol class="people" id="people"></ol>
+    <button type="button" class="btn quiet" id="to-top">العودة إلى الأعلى</button>
+  </section>
+
+  <section id="view-train" class="view" hidden>
+    <header class="bar"><a class="back" href="#home">→ الأنماط</a><h2>التدريب التفاعلي</h2></header>
+    <div id="train-start" class="panel">
+      <p>10 شخصيات مختلفة، تُختار عشوائيًا في كل محاولة.</p>
+      <button type="button" class="btn primary" id="start">ابدأ التدريب</button>
+    </div>
+    <div id="train-quiz" class="stack" hidden>
+      <p class="counter" id="q-counter"></p>
+      <div class="progress" aria-hidden="true"><i id="q-progress"></i></div>
+      <div class="panel">
+        <p class="face-label" id="q-label"></p>
+        <p id="q-text" tabindex="-1"></p>
+      </div>
+      <div class="options" id="options" role="group" aria-labelledby="q-label"></div>
+      <p class="feedback" id="feedback" role="status"></p>
+      <button type="button" class="btn primary" id="q-next" hidden></button>
+    </div>
+    <div id="train-result" class="stack" hidden>
+      <div class="panel">
+        <p class="face-label">النتيجة النهائية</p>
+        <p class="score" id="score" tabindex="-1"></p>
+        <p id="tally"></p>
+      </div>
+      <h3>مراجعة الإجابات الخاطئة</h3>
+      <div class="stack" id="review"></div>
+      <button type="button" class="btn primary" id="retry">إعادة التدريب</button>
+    </div>
+  </section>
+
+</main>
+<script>
+/* بيانات الشخصيات — عدّل هنا فقط لتحديث المحتوى. */
+const PEOPLE_DATA = {
+  people: [
+    { name: "أدولف هتلر", def: "زعيم ألمانيا النازية (1933–1945)، أسس النظام النازي، شهدت فترته توسعات ألمانيا في شرق أوروبا ما تسبب في اندلاع الحرب العالمية الثانية." },
+    { name: "بينيتو موسوليني", def: "زعيم إيطاليا الفاشية (1922–1945)، أسس النظام الفاشي، وسعى لتوسيع النفوذ الإيطالي، تحالف مع هتلر أثناء الحرب العالمية الثانية." },
+    { name: "فرانكلين روزفلت", def: "رئيس الولايات المتحدة الأمريكية (1933–1945)، قاد البلاد خلال الحرب العالمية الثانية، شارك في مؤتمر يالطا (1945) لوضع أسس النظام العالمي الجديد." },
+    { name: "ونستن تشرشل", def: "رئيس وزراء بريطانيا خلال الحرب العالمية الثانية، قاد بلاده لمقاومة النازية، شارك في مؤتمرات الحلفاء، صاحب مصطلح الستار الحديدي الذي وصف به نفوذ السوفيات في أوروبا الشرقية." },
+    { name: "جوزيف ستالين", def: "زعيم الاتحاد السوفياتي (1924–1953)، جعل بلاده قوة عظمى، شارك في مؤتمري يالطا وبوتسدام لترتيب العالم بعد الحرب، أسس الكوميكون (1949) والكومنفورم (1947)، عرف بتشدده وتعصبه." },
+    { name: "هاري ترومان", def: "رئيس الولايات المتحدة الأمريكية بعد وفاة روزفلت (1945–1953)، قاد بلاده في نهاية الحرب العالمية الثانية، أسقط القنابل النووية على اليابان، أطلق مبدأ ترومان لاحتواء الشيوعية، شهدت فترته تأسيس الحلف الأطلسي وأزمة كوريا." },
+    { name: "دوايت أيزنهاور", def: "رئيس الولايات المتحدة الأمريكية (1953–1961) وقائد عسكري سابق في الحرب العالمية الثانية، اتبع سياسة الاحتواء ضد السوفيات، شهدت فترته أزمة السويس (1956) ونهاية أزمة كوريا 1953." },
+    { name: "جون كينيدي", def: "رئيس الولايات المتحدة الأمريكية (1961–1963)، واجه أزمة الصواريخ الكوبية (1962) التي كادت تشعل حرباً نووية، شهدت فترته التدخل الأمريكي في فيتنام، اغتيل عام 1963." },
+    { name: "ريتشارد نيكسون", def: "رئيس الولايات المتحدة الأمريكية (1969–1974)، أنهى مشاركة بلاده في حرب فيتنام، وقع اتفاقية سالت 1 مع السوفيات للحد من التسلح النووي، استقال بسبب فضيحة ووترغيت." },
+    { name: "جيمي كارتر", def: "رئيس الولايات المتحدة الأمريكية (1977–1981)، وقع على اتفاقية كامب ديفيد، وقع اتفاقية سالت 2 مع السوفيات، شهدت فترته الغزو السوفياتي لأفغانستان (1979)." },
+    { name: "رونالد ريغن", def: "رئيس الولايات المتحدة الأمريكية (1981–1989)، اتبع سياسة تشديد الضغط على السوفيات، أطلق مبادرة الدفاع الاستراتيجي (حرب النجوم) ودعم الحركات المناهضة للشيوعية في عدة دول." },
+    { name: "جورج بوش الأب", def: "رئيس الولايات المتحدة الأمريكية (1989–1993)، شهدت فترته نهاية الحرب الباردة وانهيار السوفيات وحرب الخليج الثانية، حضر مؤتمر مالطا وباريس، أعلن عن النظام الدولي الجديد." },
+    { name: "جورج مارشال", def: "وزير خارجية الولايات المتحدة الأمريكية (1947–1949)، صاحب مشروع مارشال لإعادة إعمار أوروبا بعد الحرب العالمية الثانية ودعم اقتصادها لمواجهة النفوذ السوفياتي." },
+    { name: "مالينكوف", def: "تولى قيادة السوفيات بعد وفاة ستالين (1953–1955)، واصل سياسة تعزيز النفوذ السوفياتي في أوروبا الشرقية، في فترته برزت أزمة برلين 2، أجبر للتخلي عن منصبه لصالح خروتشوف." },
+    { name: "نيكولاي بولغانين", def: "رئيس وزراء السوفيات (1955–1958)، لعب دوراً مهماً في التوسع السوفياتي، في عهده اندلعت أزمة السويس سنة 1956 والأزمة المجرية 1956." },
+    { name: "نيكيتا خروتشوف", def: "زعيم السوفيات (1955–1964)، عرف بسياسة التعايش السلمي مع الغرب، شهدت فترته بناء جدار برلين سنة 1961 وأزمة الصواريخ الكوبية سنة 1962 التي كادت أن تتحول إلى حرب نووية." },
+    { name: "ليونيد بريجنيف", def: "زعيم السوفيات (1964–1982)، عمل على توسيع النفوذ السوفياتي، شهدت فترة حكمه حرب أفغانستان 1979، وقع اتفاقية سالت 1 و2 مع الولايات المتحدة الأمريكية." },
+    { name: "أندري جدانوف", def: "سياسي سوفياتي، من مؤسسي مكتب الكومنفورم 1947، وصاحب أطروحة الكتلتين (الشرقية والغربية) ومبدأ جدانوف، من رموز الحرب الباردة." },
+    { name: "ميخائيل غورباتشوف", def: "آخر زعيم للسوفيات (1985–1991)، أطلق إصلاحات البيروسترويكا والغلاسنوست، في عهده عقد مؤتمر مالطا سنة 1989 الذي أعلن نهاية الحرب الباردة، شهدت فترة حكمه انهيار الاتحاد السوفياتي عام 1991." },
+    { name: "جمال عبد الناصر", def: "رئيس مصر (1954–1970)، من قادة الثورة المصرية 1952، لعب دوراً رئيسياً في مؤتمر باندونغ وتأسيس حركة عدم الانحياز، دعم حركات التحرر، شهدت فترته العدوان الثلاثي 1956." },
+    { name: "جواهر لال نهرو", def: "أول رئيس وزراء للهند (1947–1964)، قاد استقلال بلاده عن الاستعمار البريطاني، لعب دوراً رئيسياً في مؤتمر باندونغ وتأسيس حركة عدم الانحياز، ودعم حركات التحرر، شهدت فترته أزمة كشمير." },
+    { name: "أحمد سوكارنو", def: "أول رئيس لإندونيسيا (1945–1967)، قاد الكفاح ضد الاستعمار الهولندي حتى الاستقلال، نظم مؤتمر باندونغ، من مؤسسي حركة عدم الانحياز، ودعم حركات التحرر." },
+    { name: "جوزيف بروز تيتو", def: "رئيس يوغوسلافيا (1945–1980)، حافظ على استقلال بلاده، لعب دوراً رئيسياً في مؤتمر باندونغ وتأسيس حركة عدم الانحياز، ودعم حركات التحرر، حافظ على وحدة يوغوسلافيا." },
+    { name: "محمد علي جناح", def: "رئيس باكستان، قاد حركة تحرير مسلمي الهند وأسس باكستان سنة 1947، وأصبح أول رئيس لها، يعد من أبرز قادة الاستقلال في شبه القارة الهندية." },
+    { name: "غاندي", def: "زعيم هندي وطني (1869–1948)، قاد الحركة السلمية ضد الاستعمار البريطاني لاستقلال الهند، صاحب مبادئ المقاومة السلمية اللاعنف، قبل وفاته تم تقسيم الهند (الهند وباكستان)." },
+    { name: "هوشي منه", def: "زعيم فيتنامي، قاد حركة التحرر في الهند الصينية ضد الاستعمار الفرنسي ثم الأمريكي، أسس الحزب الشيوعي الفيتنامي 1931 وجمهورية فيتنام الشمالية 1945." },
+    { name: "فيدال كاسترو", def: "رئيس وزراء كوبا، قاد الثورة الكوبية ضد باتيستا واستقلال البلاد عن النفوذ الأمريكي، دعم حركات التحرر، شهدت فترته أزمة الصواريخ الكوبية 1962." },
+    { name: "تشي غيفارا", def: "ثوري أرجنتيني، شارك في الثورة الكوبية مع كاسترو، عمل على دعم حركات التحرر في أمريكا اللاتينية وأفريقيا، اغتيل أثناء محاولاته نقل الثورة إلى بوليفيا." },
+    { name: "صدام حسين", def: "رئيس العراق (1979–2003)، شهدت فترته حرب الخليج الأولى 1980–1988 ضد إيران وحرب الكويت 1990–1991، كما واجه ضغوطاً دولية وصراعات داخلية متعددة." }
+  ]
+};
+</script>
+<script>
+(() => {
+  "use strict";
+  const people = PEOPLE_DATA.people;
+  const $ = (id) => document.getElementById(id);
+  const TOTAL = 10;
+  const labels = { name: "الشخصية", def: "التعريف" };
+  const other = { name: "def", def: "name" };
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  };
+  // خلط فيشر–ييتس على نسخة، حتى يبقى الترتيب الأصلي كما هو
+  function shuffled(list) {
+    const copy = list.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+  const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
+  $("meta").textContent = `تطور العالم في ظل الثنائية القطبية · ${people.length} شخصية`;
+
+  /* ---------- التنقل بين الأنماط ---------- */
+  const views = ["home", "cards", "list", "train"];
+  function showView() {
+    const name = location.hash.slice(1);
+    const current = views.includes(name) ? name : "home";
+    views.forEach((v) => { $("view-" + v).hidden = v !== current; });
+    if (current === "train") showStage("start");
+    toTop();
+  }
+
+  /* ---------- البطاقات ---------- */
+  let order = people.slice();
+  let index = 0;
+  let direction = "name";
+  const card = $("card");
+
+  function setFlipped(flipped) {
+    card.classList.toggle("flipped", flipped);
+    $("front").setAttribute("aria-hidden", String(flipped));
+    $("back").setAttribute("aria-hidden", String(!flipped));
+  }
+  function fill(faceId, key) {
+    const face = $(faceId);
+    face.querySelector(".face-label").textContent = labels[key];
+    const text = face.querySelector(".face-text");
+    text.textContent = order[index][key];
+    text.classList.toggle("long", key === "def");
+  }
+  function renderCard() {
+    card.classList.add("instant"); // حتى لا تظهر إجابة البطاقة التالية أثناء الدوران
+    setFlipped(false);
+    fill("front", direction);
+    fill("back", other[direction]);
+    void card.offsetWidth;
+    card.classList.remove("instant");
+    $("counter").textContent = `البطاقة ${index + 1} من ${order.length}`;
+    $("progress").style.width = `${((index + 1) / order.length) * 100}%`;
+    $("prev").disabled = index === 0;
+    $("next").disabled = index === order.length - 1;
+  }
+  function go(step) {
+    const target = index + step;
+    if (target < 0 || target >= order.length) return;
+    index = target;
+    renderCard();
+  }
+  function setDirection(value) {
+    direction = value;
+    $("dir-name").setAttribute("aria-pressed", String(value === "name"));
+    $("dir-def").setAttribute("aria-pressed", String(value === "def"));
+    renderCard();
+  }
+  function reorder(list) { order = list; index = 0; renderCard(); }
+
+  card.addEventListener("click", () => setFlipped(!card.classList.contains("flipped")));
+  $("next").addEventListener("click", () => go(1));
+  $("prev").addEventListener("click", () => go(-1));
+  $("dir-name").addEventListener("click", () => setDirection("name"));
+  $("dir-def").addEventListener("click", () => setDirection("def"));
+  $("shuffle").addEventListener("click", () => reorder(shuffled(people)));
+  $("restore").addEventListener("click", () => reorder(people.slice()));
+  document.addEventListener("keydown", (e) => {
+    if ($("view-cards").hidden) return;
+    if (e.key === "ArrowLeft") go(1);
+    if (e.key === "ArrowRight") go(-1);
+  });
+
+  /* ---------- العرض المباشر ---------- */
+  people.forEach((person) => {
+    const li = el("li");
+    li.append(el("h3", "", person.name), el("p", "", person.def));
+    $("people").append(li);
+  });
+  $("to-top").addEventListener("click", toTop);
+
+  /* ---------- التدريب ---------- */
+  const prompts = { name: "ما تعريف هذه الشخصية؟", def: "من صاحب هذا التعريف؟" };
+  let questions = [];
+  let current = 0;
+
+  function buildQuestions() {
+    const picked = shuffled(people).slice(0, TOTAL);
+    // من 3 إلى 7 أسئلة من كل اتجاه
+    const fromName = 3 + Math.floor(Math.random() * 5);
+    const types = shuffled(picked.map((_, i) => (i < fromName ? "name" : "def")));
+    return picked.map((person, i) => {
+      const shown = types[i];
+      const asked = other[shown];
+      const correct = person[asked];
+      const pool = [...new Set(people.map((p) => p[asked]))].filter((v) => v !== correct);
+      return { shown, text: person[shown], correct, options: shuffled([correct, ...shuffled(pool).slice(0, 3)]) };
+    });
+  }
+  function showStage(name) {
+    ["start", "quiz", "result"].forEach((s) => { $("train-" + s).hidden = s !== name; });
+  }
+  function start() {
+    questions = buildQuestions();
+    current = 0;
+    showStage("quiz");
+    renderQuestion();
+  }
+  function renderQuestion() {
+    const q = questions[current];
+    $("q-counter").textContent = `السؤال ${current + 1} من ${TOTAL}`;
+    $("q-progress").style.width = `${(current / TOTAL) * 100}%`;
+    $("q-label").textContent = prompts[q.shown];
+    $("q-text").textContent = q.text;
+    $("q-text").className = q.shown === "def" ? "face-text long" : "face-text";
+    $("feedback").textContent = "";
+    $("feedback").className = "feedback";
+    $("q-next").hidden = true;
+    $("options").replaceChildren(...q.options.map((value) => {
+      const button = el("button", "option");
+      button.type = "button";
+      button.append(el("span", "", value), el("span", "mark"));
+      button.addEventListener("click", () => answer(value, button));
+      return button;
+    }));
+    toTop();
+    $("q-text").focus({ preventScroll: true });
+  }
+  function answer(value, chosen) {
+    const q = questions[current];
+    if (q.answer !== undefined) return; // لا يمكن تغيير الإجابة
+    q.answer = value;
+    const right = value === q.correct;
+    [...$("options").children].forEach((button, i) => {
+      button.disabled = true;
+      if (q.options[i] === q.correct) {
+        button.classList.add("correct");
+        button.lastChild.textContent = "✓ الصحيحة";
+      }
+    });
+    if (!right) {
+      chosen.classList.add("wrong");
+      chosen.lastChild.textContent = "✗ إجابتك";
+    }
+    $("feedback").textContent = right ? "إجابة صحيحة" : "إجابة خاطئة";
+    $("feedback").classList.add(right ? "good" : "bad");
+    $("q-progress").style.width = `${((current + 1) / TOTAL) * 100}%`;
+    $("q-next").textContent = current === TOTAL - 1 ? "عرض النتيجة" : "السؤال التالي";
+    $("q-next").hidden = false;
+    $("q-next").scrollIntoView({ block: "nearest" });
+  }
+  function next() {
+    if (questions[current].answer === undefined) return;
+    if (current < TOTAL - 1) { current += 1; renderQuestion(); }
+    else renderResult();
+  }
+  function renderResult() {
+    const mistakes = questions.filter((q) => q.answer !== q.correct);
+    const right = TOTAL - mistakes.length;
+    $("score").textContent = `${right} من ${TOTAL}`;
+    $("tally").textContent = `الإجابات الصحيحة: ${right} · الإجابات الخاطئة: ${mistakes.length}`;
+    $("review").replaceChildren(...(mistakes.length
+      ? mistakes.map((q) => {
+          const box = el("article", "mistake");
+          box.append(
+            el("strong", "", q.text),
+            el("span", "bad", `✗ إجابتك: ${q.answer}`),
+            el("span", "good", `✓ الإجابة الصحيحة: ${q.correct}`)
+          );
+          return box;
+        })
+      : [el("p", "panel good", "أحسنت! أجبت عن جميع الأسئلة بشكل صحيح.")]));
+    showStage("result");
+    toTop();
+    $("score").focus({ preventScroll: true });
+  }
+  $("start").addEventListener("click", start);
+  $("retry").addEventListener("click", start);
+  $("q-next").addEventListener("click", next);
+
+  window.addEventListener("hashchange", showView);
+  renderCard();
+  showView();
+})();
+</script>
+</body>
+</html>

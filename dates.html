@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تواريخ الوحدة الأولى</title>
+<meta name="claude:search" content="صفحة عربية لحفظ 49 تاريخًا من الوحدة الأولى في تاريخ البكالوريا الجزائرية: تطور العالم في ظل الثنائية القطبية. تحتوي على بطاقات قابلة للقلب وقائمة زمنية مرتبة وتدريب تفاعلي بأسئلة اختيار من متعدد.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* التخطيط: عمود واحد ضيق مناسب للهاتف. اللونان الأزرق والقرميدي إشارة إلى القطبين. */
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --ink: #1b2838; --muted: #56657a; --line: #d5dce5;
+  --blue: #27577f; --on-blue: #ffffff; --red: #9c4a3c; --answer: #f7eeec;
+  --d1940: #27577f; --d1950: #2f6f68; --d1960: #78612a; --d1970: #9c4a3c; --d1980: #6d4f82; --d1990: #4a6238;
+  --display: "Reem Kufi", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --body: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111821; --surface: #1a2430; --ink: #e6ecf3; --muted: #9dadc0; --line: #2d3a4a;
+    --blue: #8cbbe0; --on-blue: #0f1a25; --red: #dd9a8c; --answer: #2a2226;
+    --d1940: #8cbbe0; --d1950: #82c2b8; --d1960: #d2b976; --d1970: #dd9a8c; --d1980: #bea0d4; --d1990: #a7c590;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111821; --surface: #1a2430; --ink: #e6ecf3; --muted: #9dadc0; --line: #2d3a4a;
+  --blue: #8cbbe0; --on-blue: #0f1a25; --red: #dd9a8c; --answer: #2a2226;
+  --d1940: #8cbbe0; --d1950: #82c2b8; --d1960: #d2b976; --d1970: #dd9a8c; --d1980: #bea0d4; --d1990: #a7c590;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.7 var(--body); }
+.app {
+  max-width: 34rem; margin-inline: auto; padding-block: 16px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.view { display: flex; flex-direction: column; gap: 16px; }
+h1, h2 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-size: 2.2rem; line-height: 1.35; }
+h2 { font-size: 1.35rem; }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* البداية */
+.hero { display: flex; flex-direction: column; gap: 8px; padding-block: 32px 8px; }
+.poles { display: flex; gap: 4px; }
+.poles i { height: 8px; width: 48px; background: var(--blue); border-radius: 2px; }
+.poles i + i { background: var(--red); }
+.lead { font-size: 1.15rem; }
+.meta { color: var(--muted); font-size: .92rem; }
+.choices { display: flex; flex-direction: column; gap: 12px; }
+.choice {
+  display: flex; flex-direction: column; gap: 4px; padding: 22px 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+.choice strong { font: 700 1.3rem/1.6 var(--display); color: var(--blue); }
+.choice:nth-child(2) strong { color: var(--red); }
+.choice span { color: var(--muted); }
+
+/* رأس الأقسام */
+.bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.back {
+  display: inline-flex; align-items: center; min-height: 44px; padding-inline: 14px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface); font-weight: 500;
+}
+
+/* البطاقات */
+.segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.segmented button { min-height: 46px; border: 0; border-radius: 9px; background: transparent; font-weight: 600; color: var(--muted); }
+.segmented button[aria-pressed="true"] { background: var(--blue); color: var(--on-blue); }
+.counter { text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+.progress { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: -8px; }
+.progress i { display: block; height: 100%; background: var(--blue); transition: width .25s; }
+
+.card { display: block; width: 100%; padding: 0; border: 0; background: none; perspective: 1200px; -webkit-tap-highlight-color: transparent; }
+.card-inner { display: grid; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.3,.7,.3,1); }
+.card.flipped .card-inner { transform: rotateY(180deg); }
+.card.instant .card-inner { transition: none; }
+.face {
+  grid-area: 1 / 1; min-height: 18rem; display: grid; grid-template-rows: auto 1fr auto; gap: 12px;
+  padding: 20px; text-align: center; background: var(--surface); border: 1px solid var(--line);
+  border-top: 6px solid var(--blue); border-radius: 16px;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.back-face { transform: rotateY(180deg); background: var(--answer); border-top-color: var(--red); }
+.face-label { color: var(--muted); font-size: .9rem; font-weight: 600; }
+.face-text { align-self: center; font: 700 clamp(1.4rem, 6.4vw, 1.85rem)/1.7 var(--display); overflow-wrap: anywhere; }
+.face-hint { color: var(--muted); font-size: .85rem; }
+
+.nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn { min-height: 52px; padding-inline: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 600; }
+.btn.primary { background: var(--blue); border-color: var(--blue); color: var(--on-blue); }
+.btn.quiet { background: transparent; font-weight: 500; }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* القائمة الزمنية */
+.years {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  display: flex; gap: 8px; overflow-x: auto; padding-block: 10px; background: var(--bg);
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.years button {
+  flex: none; min-height: 44px; min-width: 64px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); color: var(--c); font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.decade { display: flex; align-items: center; gap: 10px; margin: 28px 0 4px; color: var(--c); font: 700 1.5rem/1.5 var(--display); }
+.decade::after { content: ""; flex: 1; height: 3px; background: var(--c); opacity: .35; }
+.year { scroll-margin-top: calc(76px + env(safe-area-inset-top, 0px)); }
+.year h3 { margin: 14px 0 8px; font: 700 1.2rem var(--body); color: var(--c); font-variant-numeric: tabular-nums; }
+.year ol { list-style: none; margin: 0; padding: 0; padding-inline-start: 16px; border-inline-start: 3px solid var(--c); display: flex; flex-direction: column; gap: 10px; }
+.year li { padding: 12px 14px; background: var(--surface); border-radius: 10px; }
+.date { display: block; color: var(--c); font-weight: 700; font-size: .98rem; }
+.event { display: block; font-size: 1.08rem; font-weight: 500; }
+.to-top { margin-top: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card-inner, .progress i { transition: none; }
+}
+
+/* التدريب التفاعلي */
+.choice-train strong { color: var(--d1950); }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.panel { display: flex; flex-direction: column; gap: 12px; padding: 22px 18px; text-align: center; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; }
+.question { font: 700 clamp(1.25rem, 5.6vw, 1.6rem)/1.7 var(--display); overflow-wrap: anywhere; }
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 54px; padding: 10px 16px; text-align: start; background: var(--surface); border: 2px solid var(--line); border-radius: 12px; font-weight: 500; }
+.option:disabled { cursor: default; color: var(--ink); }
+.option.correct { border-color: var(--d1990); box-shadow: inset 0 0 0 1px var(--d1990); }
+.option.wrong { border-color: var(--red); background: var(--answer); }
+.mark { flex: none; font-weight: 700; }
+.correct .mark, .good { color: var(--d1990); }
+.wrong .mark, .bad { color: var(--red); }
+.feedback { min-height: 1.7em; text-align: center; font-weight: 700; }
+.score { font: 700 2.6rem/1.4 var(--display); color: var(--blue); }
+#train-result h3 { margin: 8px 0 0; font: 700 1.25rem var(--display); }
+.mistake { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.mistake strong { font-size: 1.08rem; }
+</style>
+</head>
+<body>
+<main class="app" dir="rtl" lang="ar">
+
+  <section id="view-home" class="view">
+    <header class="hero">
+      <div class="poles" aria-hidden="true"><i></i><i></i></div>
+      <h1>تواريخ الوحدة الأولى</h1>
+      <p class="lead">اختر طريقة المذاكرة المناسبة لك.</p>
+      <p class="meta" id="unit-meta"></p>
+    </header>
+    <nav class="choices" aria-label="طريقة المذاكرة">
+      <a class="choice" href="#cards">
+        <strong>البطاقات التفاعلية</strong>
+        <span>اقلب البطاقة لترى التاريخ أو الحدث</span>
+      </a>
+      <a class="choice" href="#list">
+        <strong>القائمة الزمنية</strong>
+        <span>كل التواريخ مرتبة سنة بسنة</span>
+      </a>
+      <a class="choice choice-train" href="#train">
+        <strong>التدريب التفاعلي</strong>
+        <span>10 أسئلة عشوائية مع مراجعة أخطائك</span>
+      </a>
+    </nav>
+  </section>
+
+  <section id="view-cards" class="view" hidden>
+    <header class="bar">
+      <a class="back" href="#home">→ الرئيسية</a>
+      <h2>البطاقات التفاعلية</h2>
+    </header>
+
+    <div class="segmented" role="group" aria-label="اتجاه البطاقة">
+      <button type="button" id="dir-event" aria-pressed="true">الحدث ← التاريخ</button>
+      <button type="button" id="dir-date" aria-pressed="false">التاريخ ← الحدث</button>
+    </div>
+
+    <p class="counter" id="counter" aria-live="polite"></p>
+    <div class="progress" aria-hidden="true"><i id="progress"></i></div>
+
+    <button type="button" class="card" id="card">
+      <span class="card-inner">
+        <span class="face front" id="front">
+          <span class="face-label"></span>
+          <span class="face-text"></span>
+          <span class="face-hint">اضغط لقلب البطاقة</span>
+        </span>
+        <span class="face back-face" id="back" aria-hidden="true">
+          <span class="face-label"></span>
+          <span class="face-text"></span>
+          <span class="face-hint">اضغط للرجوع</span>
+        </span>
+      </span>
+    </button>
+
+    <div class="nav-row">
+      <button type="button" class="btn" id="prev">السابقة</button>
+      <button type="button" class="btn primary" id="next">التالية</button>
+    </div>
+    <div class="nav-row">
+      <button type="button" class="btn quiet" id="shuffle">ترتيب عشوائي</button>
+      <button type="button" class="btn quiet" id="restore">الترتيب الزمني</button>
+    </div>
+  </section>
+
+  <section id="view-list" class="view" hidden>
+    <header class="bar">
+      <a class="back" href="#home">→ الرئيسية</a>
+      <h2>القائمة الزمنية</h2>
+    </header>
+    <nav class="years" id="years" aria-label="الانتقال إلى سنة"></nav>
+    <div id="timeline"></div>
+    <button type="button" class="btn quiet to-top" id="to-top">العودة إلى الأعلى</button>
+  </section>
+
+  <section id="view-train" class="view" hidden>
+    <header class="bar">
+      <a class="back" href="#home">→ الرئيسية</a>
+      <h2>التدريب التفاعلي</h2>
+    </header>
+
+    <div id="train-start" class="panel">
+      <p>10 أسئلة من 10 تواريخ مختلفة، تُختار عشوائيًا في كل محاولة.</p>
+      <button type="button" class="btn primary" id="start">ابدأ التدريب</button>
+    </div>
+
+    <div id="train-quiz" class="stack" hidden>
+      <p class="counter" id="q-counter"></p>
+      <div class="progress" aria-hidden="true"><i id="q-progress"></i></div>
+      <div class="panel">
+        <p class="face-label" id="q-label"></p>
+        <p class="question" id="q-text" tabindex="-1"></p>
+      </div>
+      <div class="options" id="options" role="group" aria-labelledby="q-label"></div>
+      <p class="feedback" id="feedback" role="status"></p>
+      <button type="button" class="btn primary" id="q-next" hidden></button>
+    </div>
+
+    <div id="train-result" class="stack" hidden>
+      <div class="panel">
+        <p class="face-label">النتيجة النهائية</p>
+        <p class="score" id="score" tabindex="-1"></p>
+        <p id="tally"></p>
+      </div>
+      <h3>مراجعة الإجابات الخاطئة</h3>
+      <div class="stack" id="review"></div>
+      <button type="button" class="btn primary" id="retry">إعادة التدريب</button>
+    </div>
+  </section>
+
+</main>
+<script>
+/*
+  بيانات التواريخ — عدّل هذا الملف فقط لتحديث المحتوى.
+  كل سطر: id (الترتيب الزمني)، date (التاريخ)، event (الحدث).
+  يجب أن ينتهي التاريخ بالسنة (أربعة أرقام) لأن القائمة تُجمَّع حسبها.
+  الحقل note ملاحظة تحريرية من القائمة الأصلية ولا يظهر في الصفحة.
+*/
+const UNIT_DATA = {
+  unit: "تطور العالم في ظل الثنائية القطبية",
+  level: "بكالوريا، شعبة رياضيات",
+  events: [
+    { id: 1, date: "04–11 فيفري 1945", event: "مؤتمر يالتا" },
+    { id: 2, date: "17 جويلية–02 أوت 1945", event: "مؤتمر بوتسدام" },
+    { id: 3, date: "06 أوت 1945", event: "إلقاء القنبلة الذرية على هيروشيما" },
+    { id: 4, date: "09 أوت 1945", event: "إلقاء القنبلة الذرية على ناكازاكي" },
+    { id: 5, date: "02 سبتمبر 1945", event: "نهاية الحرب العالمية الثانية رسميًا" },
+    { id: 6, date: "24 أكتوبر 1945", event: "تأسيس هيئة الأمم المتحدة" },
+    { id: 7, date: "12 مارس 1947", event: "إعلان مبدأ ترومان" },
+    { id: 8, date: "05 جوان 1947", event: "إعلان مشروع مارشال" },
+    { id: 9, date: "22 سبتمبر 1947", event: "إعلان مبدأ جدانوف" },
+    { id: 10, date: "06 أكتوبر 1947", event: "تأسيس مكتب الكومنفورم" },
+    { id: 11, date: "24 جوان 1948 – 12 ماي 1949", event: "حصار برلين الأول", note: "مضاف" },
+    { id: 12, date: "25 جانفي 1949", event: "تأسيس منظمة الكوميكون" },
+    { id: 13, date: "04 أفريل 1949", event: "تأسيس حلف شمال الأطلسي (الناتو)" },
+    { id: 14, date: "23 ماي 1949", event: "قيام جمهورية ألمانيا الاتحادية (الغربية)" },
+    { id: 15, date: "01 أكتوبر 1949", event: "قيام جمهورية الصين الشعبية" },
+    { id: 16, date: "07 أكتوبر 1949", event: "قيام جمهورية ألمانيا الديمقراطية (الشرقية)" },
+    { id: 17, date: "25 جوان 1950", event: "اندلاع الحرب الكورية" },
+    { id: 18, date: "05 مارس 1953", event: "وفاة جوزيف ستالين" },
+    { id: 19, date: "27 جويلية 1953", event: "نهاية الحرب الكورية" },
+    { id: 20, date: "08 سبتمبر 1954", event: "تأسيس حلف جنوب شرق آسيا (سياتو)" },
+    { id: 21, date: "24 فيفري 1955", event: "تأسيس حلف بغداد" },
+    { id: 22, date: "14 ماي 1955", event: "تأسيس حلف وارسو" },
+    { id: 23, date: "17 أفريل 1956", event: "حل مكتب الكومنفورم" },
+    { id: 24, date: "26 جويلية 1956", event: "تأميم قناة السويس" },
+    { id: 25, date: "29 أكتوبر 1956", event: "العدوان الثلاثي على مصر" },
+    { id: 26, date: "05 جانفي 1957", event: "إعلان مشروع أيزنهاور" },
+    { id: 27, date: "17 أفريل 1961", event: "غزو خليج الخنازير بكوبا" },
+    { id: 28, date: "13 أوت 1961", event: "بناء جدار برلين" },
+    { id: 29, date: "أكتوبر 1962", event: "أزمة الصواريخ في كوبا" },
+    { id: 30, date: "20 جوان 1963", event: "إنشاء الخط الهاتفي الأحمر بين موسكو وواشنطن" },
+    { id: 31, date: "05 أوت 1963", event: "توقيع معاهدة موسكو لحظر التجارب النووية الجزئية" },
+    { id: 32, date: "26 ماي 1972", event: "توقيع اتفاقية سالت الأولى (SALT I)" },
+    { id: 33, date: "30 أفريل 1975", event: "نهاية حرب الفيتنام", note: "مضاف" },
+    { id: 34, date: "01 أوت 1975", event: "توقيع اتفاقية هلسنكي للأمن والتعاون في أوروبا" },
+    { id: 35, date: "18 جوان 1979", event: "توقيع اتفاقية سالت الثانية (SALT II)" },
+    { id: 36, date: "27 ديسمبر 1979", event: "التدخل العسكري السوفيتي في أفغانستان" },
+    { id: 37, date: "11 مارس 1985", event: "وصول غورباتشوف إلى السلطة", note: "مضاف" },
+    { id: 38, date: "نوفمبر 1985", event: "مؤتمر جنيف" },
+    { id: 39, date: "ديسمبر 1987", event: "توقيع معاهدة واشنطن لتدمير الصواريخ المتوسطة المدى" },
+    { id: 40, date: "15 فيفري 1989", event: "انسحاب آخر جندي سوفيتي من أفغانستان" },
+    { id: 41, date: "09 نوفمبر 1989", event: "سقوط جدار برلين" },
+    { id: 42, date: "02–03 ديسمبر 1989", event: "مؤتمر مالطا وإعلان نهاية الحرب الباردة" },
+    { id: 43, date: "03 أكتوبر 1990", event: "توحيد الألمانيتين رسميًا" },
+    { id: 44, date: "19–21 نوفمبر 1990", event: "قمة باريس والتوقيع على ميثاق باريس للنظام الدولي الجديد" },
+    { id: 45, date: "28 جوان 1991", event: "الحل الرسمي لمنظمة الكوميكون", note: "مصحح بدل 28 فيفري" },
+    { id: 46, date: "01 جويلية 1991", event: "الحل الرسمي لحلف وارسو" },
+    { id: 47, date: "31 جويلية 1991", event: "توقيع اتفاقية ستارت 1" },
+    { id: 48, date: "21 ديسمبر 1991", event: "قمة ألما آتا وتأسيس رابطة الدول المستقلة" },
+    { id: 49, date: "25 ديسمبر 1991", event: "استقالة غورباتشوف والتفكك الرسمي للاتحاد السوفيتي" }
+  ]
+};
+</script>
+<script>
+(() => {
+  "use strict";
+  const events = UNIT_DATA.events;
+  const $ = (id) => document.getElementById(id);
+  document.documentElement.lang = "ar";
+  document.documentElement.dir = "rtl";
+  $("unit-meta").textContent = `${UNIT_DATA.unit} · ${UNIT_DATA.level} · ${events.length} تاريخًا`;
+
+  /* ---------- التنقل بين الأقسام ---------- */
+  const views = ["home", "cards", "list", "train"];
+  function showView() {
+    const name = location.hash.slice(1);
+    const current = views.includes(name) ? name : "home";
+    views.forEach((v) => { $("view-" + v).hidden = v !== current; });
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  window.addEventListener("hashchange", showView);
+
+  /* ---------- البطاقات ---------- */
+  let order = events.slice();
+  let index = 0;
+  let direction = "event"; // ما يظهر في وجه البطاقة
+  const card = $("card");
+  const labels = { event: "الحدث", date: "التاريخ" };
+
+  function setFlipped(flipped) {
+    card.classList.toggle("flipped", flipped);
+    $("front").setAttribute("aria-hidden", String(flipped));
+    $("back").setAttribute("aria-hidden", String(!flipped));
+  }
+  function fill(faceId, key) {
+    const face = $(faceId);
+    face.querySelector(".face-label").textContent = labels[key];
+    face.querySelector(".face-text").textContent = order[index][key];
+  }
+  function renderCard() {
+    // الرجوع إلى الوجه الأمامي دون حركة، حتى لا تظهر إجابة البطاقة التالية
+    card.classList.add("instant");
+    setFlipped(false);
+    fill("front", direction);
+    fill("back", direction === "event" ? "date" : "event");
+    void card.offsetWidth;
+    card.classList.remove("instant");
+    $("counter").textContent = `البطاقة ${index + 1} من ${order.length}`;
+    $("progress").style.width = `${((index + 1) / order.length) * 100}%`;
+    $("prev").disabled = index === 0;
+    $("next").disabled = index === order.length - 1;
+  }
+  function go(step) {
+    const target = index + step;
+    if (target < 0 || target >= order.length) return;
+    index = target;
+    renderCard();
+  }
+  function setDirection(value) {
+    direction = value;
+    $("dir-event").setAttribute("aria-pressed", String(value === "event"));
+    $("dir-date").setAttribute("aria-pressed", String(value === "date"));
+    renderCard();
+  }
+  function shuffle() {
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    index = 0;
+    renderCard();
+  }
+
+  card.addEventListener("click", () => setFlipped(!card.classList.contains("flipped")));
+  $("next").addEventListener("click", () => go(1));
+  $("prev").addEventListener("click", () => go(-1));
+  $("dir-event").addEventListener("click", () => setDirection("event"));
+  $("dir-date").addEventListener("click", () => setDirection("date"));
+  $("shuffle").addEventListener("click", shuffle);
+  $("restore").addEventListener("click", () => { order = events.slice(); index = 0; renderCard(); });
+  document.addEventListener("keydown", (e) => {
+    if ($("view-cards").hidden) return;
+    if (e.key === "ArrowLeft") go(1);   // في اتجاه القراءة من اليمين إلى اليسار
+    if (e.key === "ArrowRight") go(-1);
+  });
+
+  /* ---------- القائمة الزمنية ---------- */
+  const decadeNames = { 1940: "الأربعينيات", 1950: "الخمسينيات", 1960: "الستينيات", 1970: "السبعينيات", 1980: "الثمانينيات", 1990: "التسعينيات" };
+  const el = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  };
+  const byYear = new Map();
+  events.forEach((item) => {
+    const year = Number(item.date.match(/\d{4}$/)[0]);
+    if (!byYear.has(year)) byYear.set(year, []);
+    byYear.get(year).push(item);
+  });
+
+  let lastDecade = null;
+  byYear.forEach((items, year) => {
+    const decade = Math.floor(year / 10) * 10;
+    const color = `var(--d${decade})`;
+    if (decade !== lastDecade) {
+      const title = el("p", "decade", decadeNames[decade] || String(decade));
+      title.style.setProperty("--c", color);
+      $("timeline").append(title);
+      lastDecade = decade;
+    }
+    const section = el("section", "year");
+    section.style.setProperty("--c", color);
+    const list = el("ol");
+    items.forEach((item) => {
+      const li = el("li");
+      li.append(el("span", "date", item.date), el("span", "event", item.event));
+      list.append(li);
+    });
+    section.append(el("h3", "", String(year)), list);
+    $("timeline").append(section);
+
+    const jump = el("button", "", String(year));
+    jump.type = "button";
+    jump.style.setProperty("--c", color);
+    jump.addEventListener("click", () => section.scrollIntoView({ block: "start" }));
+    $("years").append(jump);
+  });
+  $("to-top").addEventListener("click", () => window.scrollTo({ top: 0 }));
+
+  renderCard();
+  showView();
+})();
+</script>
+<script>
+(() => {
+  "use strict";
+  // يقرأ من نفس المصفوفة المستعملة في البطاقات والقائمة دون تعديلها
+  const events = UNIT_DATA.events;
+  const TOTAL = 10;
+  const $ = (id) => document.getElementById(id);
+  const other = { event: "date", date: "event" };
+  const prompts = { event: "ما تاريخ هذا الحدث؟", date: "ما الحدث الذي وقع في هذا التاريخ؟" };
+
+  let questions = [];
+  let current = 0;
+  let mistakes = [];
+
+  // خلط فيشر-ييتس على نسخة، حتى يبقى الترتيب الأصلي كما هو
+  function shuffled(list) {
+    const copy = list.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function buildQuestions() {
+    const picked = shuffled(events).slice(0, TOTAL);
+    // من 3 إلى 7 أسئلة من كل نمط، بتوزيع عشوائي
+    const fromEvent = 3 + Math.floor(Math.random() * 5);
+    const types = shuffled(picked.map((_, i) => (i < fromEvent ? "event" : "date")));
+    return picked.map((item, i) => {
+      const shown = types[i];
+      const asked = other[shown];
+      const correct = item[asked];
+      const pool = [...new Set(events.map((e) => e[asked]))].filter((v) => v !== correct);
+      return { shown, text: item[shown], correct, options: shuffled([correct, ...shuffled(pool).slice(0, 3)]) };
+    });
+  }
+
+  function showStage(name) {
+    ["start", "quiz", "result"].forEach((s) => { $("train-" + s).hidden = s !== name; });
+  }
+
+  function start() {
+    questions = buildQuestions();
+    current = 0;
+    mistakes = [];
+    showStage("quiz");
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = questions[current];
+    $("q-counter").textContent = `السؤال ${current + 1} من ${TOTAL}`;
+    $("q-progress").style.width = `${(current / TOTAL) * 100}%`;
+    $("q-label").textContent = prompts[q.shown];
+    $("q-text").textContent = q.text;
+    $("feedback").textContent = "";
+    $("feedback").className = "feedback";
+    $("q-next").hidden = true;
+    $("options").replaceChildren(...q.options.map((value) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "option";
+      const label = document.createElement("span");
+      label.textContent = value;
+      const mark = document.createElement("span");
+      mark.className = "mark";
+      button.append(label, mark);
+      button.addEventListener("click", () => answer(value, button));
+      return button;
+    }));
+    window.scrollTo({ top: 0, behavior: "instant" });
+    $("q-text").focus({ preventScroll: true });
+  }
+
+  function answer(value, chosen) {
+    const q = questions[current];
+    if (q.answer !== undefined) return; // لا يمكن تغيير الإجابة
+    q.answer = value;
+    const right = value === q.correct;
+    if (!right) mistakes.push(q);
+    const buttons = [...$("options").children];
+    buttons.forEach((button, i) => {
+      button.disabled = true;
+      if (q.options[i] === q.correct) {
+        button.classList.add("correct");
+        button.lastChild.textContent = "✓ الصحيحة";
+      }
+    });
+    if (!right) {
+      chosen.classList.add("wrong");
+      chosen.lastChild.textContent = "✗ إجابتك";
+    }
+    $("feedback").textContent = right ? "إجابة صحيحة" : "إجابة خاطئة";
+    $("feedback").classList.add(right ? "good" : "bad");
+    $("q-progress").style.width = `${((current + 1) / TOTAL) * 100}%`;
+    const next = $("q-next");
+    next.textContent = current === TOTAL - 1 ? "عرض النتيجة" : "السؤال التالي";
+    next.hidden = false;
+    next.focus({ preventScroll: true });
+    next.scrollIntoView({ block: "nearest" });
+  }
+
+  function next() {
+    if (questions[current].answer === undefined) return;
+    if (current < TOTAL - 1) {
+      current += 1;
+      renderQuestion();
+    } else {
+      renderResult();
+    }
+  }
+
+  function line(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    return node;
+  }
+
+  function renderResult() {
+    const correct = TOTAL - mistakes.length;
+    $("score").textContent = `${correct} من ${TOTAL}`;
+    $("tally").textContent = `الإجابات الصحيحة: ${correct} · الإجابات الخاطئة: ${mistakes.length}`;
+    $("review").replaceChildren(...(mistakes.length
+      ? mistakes.map((q) => {
+          const box = line("article", "mistake", "");
+          box.append(
+            line("strong", "", q.text),
+            line("span", "bad", `✗ إجابتك: ${q.answer}`),
+            line("span", "good", `✓ الإجابة الصحيحة: ${q.correct}`)
+          );
+          return box;
+        })
+      : [line("p", "panel good", "أحسنت! أجبت عن جميع الأسئلة بشكل صحيح.")]));
+    showStage("result");
+    window.scrollTo({ top: 0, behavior: "instant" });
+    $("score").focus({ preventScroll: true });
+  }
+
+  $("start").addEventListener("click", start);
+  $("retry").addEventListener("click", start);
+  $("q-next").addEventListener("click", next);
+  // كل دخول إلى القسم يبدأ من واجهة البداية
+  window.addEventListener("hashchange", () => { if (location.hash === "#train") showStage("start"); });
+})();
+</script>
+</body>
+</html>

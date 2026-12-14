@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مراجعة التاريخ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap">
+<style>
+/* نفس هوية صفحة التواريخ. التخطيط: عمود واحد ضيق مناسب للهاتف. اللونان الأزرق والقرميدي إشارة إلى القطبين. */
+:root {
+  --bg: #eef1f4; --surface: #ffffff; --ink: #1b2838; --muted: #56657a; --line: #d5dce5;
+  --blue: #27577f; --on-blue: #ffffff; --red: #9c4a3c; --answer: #f7eeec;
+  --d1940: #27577f; --d1950: #2f6f68; --d1960: #78612a; --d1970: #9c4a3c; --d1980: #6d4f82; --d1990: #4a6238;
+  --display: "Reem Kufi", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --body: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111821; --surface: #1a2430; --ink: #e6ecf3; --muted: #9dadc0; --line: #2d3a4a;
+    --blue: #8cbbe0; --on-blue: #0f1a25; --red: #dd9a8c; --answer: #2a2226;
+    --d1940: #8cbbe0; --d1950: #82c2b8; --d1960: #d2b976; --d1970: #dd9a8c; --d1980: #bea0d4; --d1990: #a7c590;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111821; --surface: #1a2430; --ink: #e6ecf3; --muted: #9dadc0; --line: #2d3a4a;
+  --blue: #8cbbe0; --on-blue: #0f1a25; --red: #dd9a8c; --answer: #2a2226;
+  --d1940: #8cbbe0; --d1950: #82c2b8; --d1960: #d2b976; --d1970: #dd9a8c; --d1980: #bea0d4; --d1990: #a7c590;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.7 var(--body); }
+.app {
+  max-width: 34rem; margin-inline: auto; padding-block: 16px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.view { display: flex; flex-direction: column; gap: 16px; }
+h1, h2 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h1 { font-size: 2.2rem; line-height: 1.35; }
+h2 { font-size: 1.35rem; }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+/* البداية */
+.hero { display: flex; flex-direction: column; gap: 8px; padding-block: 32px 8px; }
+.poles { display: flex; gap: 4px; }
+.poles i { height: 8px; width: 48px; background: var(--blue); border-radius: 2px; }
+.poles i + i { background: var(--red); }
+.lead { font-size: 1.15rem; }
+.meta { color: var(--muted); font-size: .92rem; }
+.choices { display: flex; flex-direction: column; gap: 12px; }
+.choice {
+  display: flex; flex-direction: column; gap: 4px; padding: 22px 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+}
+.choice strong { font: 700 1.3rem/1.6 var(--display); color: var(--blue); }
+.choice:nth-child(2) strong { color: var(--red); }
+.choice span { color: var(--muted); }
+
+
+/* الصفحة الرئيسية للتطبيق */
+.brand { align-self: flex-start; padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--blue); font-size: .9rem; font-weight: 700; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<main class="app view">
+  <header class="hero">
+    <span class="brand" dir="ltr">Younes</span>
+    <div class="poles" aria-hidden="true"><i></i><i></i></div>
+    <h1>مراجعة التاريخ</h1>
+    <p class="lead">اختر القسم الذي تريد مراجعته.</p>
+    <p class="meta">بكالوريا، شعبة رياضيات · تطور العالم في ظل الثنائية القطبية</p>
+  </header>
+  <nav class="choices" aria-label="أقسام التطبيق">
+    <a class="choice" href="dates.html">
+      <strong>التواريخ</strong>
+      <span>49 تاريخًا: بطاقات وقائمة زمنية وتدريب</span>
+    </a>
+    <a class="choice" href="personalities.html">
+      <strong>الشخصيات</strong>
+      <span>29 شخصية: بطاقات وعرض مباشر وتدريب</span>
+    </a>
+  </nav>
+</main>
+</body>
+</html>
